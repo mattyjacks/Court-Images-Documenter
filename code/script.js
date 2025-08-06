@@ -20,9 +20,7 @@ class CourtImagesDocumenter {
         this.pagesContainer = document.getElementById('pages-container');
         this.previewSection = document.querySelector('.preview-section');
         this.headerInputs = [
-            document.getElementById('header-line-1'),
-            document.getElementById('header-line-2'),
-            document.getElementById('header-line-3')
+            document.getElementById('header-line-1')
         ];
     }
 
@@ -95,7 +93,6 @@ class CourtImagesDocumenter {
                     this.images.push({
                         src: e.target.result,
                         filename: file.name,
-                        exhibitNumber: this.generateExhibitNumber(),
                         width: img.width,
                         height: img.height
                     });
@@ -109,14 +106,7 @@ class CourtImagesDocumenter {
         });
     }
 
-    generateExhibitNumber() {
-        const chars = '0123456789ABCDEFGHJKLMNOPQRSTUVWXYZ'; // Excluding 'I'
-        let result = '';
-        for (let i = 0; i < 10; i++) {
-            result += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return result;
-    }
+
 
     handleImagesPerPageChange(e) {
         this.imagesPerPage = parseInt(e.target.value);
@@ -158,13 +148,12 @@ class CourtImagesDocumenter {
         const header = document.createElement('div');
         header.className = 'page-header';
         
-        this.headerLines.forEach((line, index) => {
-            if (line.trim()) {
-                const element = index === 0 ? document.createElement('h2') : document.createElement('p');
-                element.textContent = line;
-                header.appendChild(element);
-            }
-        });
+        // Only show the main heading (Header Line 1) if provided
+        if (this.headerLines[0] && this.headerLines[0].trim()) {
+            const mainHeading = document.createElement('h2');
+            mainHeading.textContent = this.headerLines[0];
+            header.appendChild(mainHeading);
+        }
 
         page.appendChild(header);
 
@@ -184,13 +173,8 @@ class CourtImagesDocumenter {
             filename.className = 'image-filename';
             filename.textContent = image.filename;
 
-            const exhibitNumber = document.createElement('div');
-            exhibitNumber.className = 'exhibit-number';
-            exhibitNumber.textContent = `EX-${image.exhibitNumber}`;
-
             imageItem.appendChild(img);
             imageItem.appendChild(filename);
-            imageItem.appendChild(exhibitNumber);
 
             grid.appendChild(imageItem);
         });
@@ -224,6 +208,13 @@ class CourtImagesDocumenter {
                 format: [11, 8.5]
             });
 
+            // If preview is hidden, temporarily render pages for PDF generation
+            const wasPreviewHidden = !this.previewVisible;
+            if (wasPreviewHidden) {
+                this.previewSection.style.display = 'block';
+                this.renderPages();
+            }
+
             const pages = document.querySelectorAll('.page');
             
             for (let i = 0; i < pages.length; i++) {
@@ -246,6 +237,11 @@ class CourtImagesDocumenter {
 
             const filename = this.generatePDFFilename();
             pdf.save(filename);
+
+            // If preview was hidden, hide it again after PDF generation
+            if (wasPreviewHidden) {
+                this.previewSection.style.display = 'none';
+            }
 
         } catch (error) {
             console.error('Error generating PDF:', error);
