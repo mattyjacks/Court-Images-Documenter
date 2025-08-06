@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Images Documenter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Court Images Documenter</h1>
+            <h2>By Matt Jackson</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="images-per-page">Images per page:</label>
+                    <select id="images-per-page">
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="image-input">Select Images:</label>
+                    <input type="file" id="image-input" multiple accept="image/*">
+                </div>
+                <button id="generate-pdf" class="btn-primary">Generate PDF</button>
+                <button id="clear-all" class="btn-secondary">Clear All</button>
+                <button id="toggle-preview" class="btn-secondary">Hide Preview</button>
+            </div>
+        </header>
+
+        <div class="document-settings">
+            <h3>Document Header Settings</h3>
+            <div class="header-inputs">
+                <input type="text" id="header-line-1" placeholder="Header Line 1 (e.g., Case Name)" maxlength="100">
+                <input type="text" id="header-line-2" placeholder="Header Line 2 (e.g., Case Number)" maxlength="100">
+                <input type="text" id="header-line-3" placeholder="Header Line 3 (e.g., Date/Attorney)" maxlength="100">
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Document Preview</h3>
+            <div id="pages-container"></div>
+        </div>
+
+        <div class="advertisement">
+            <a href="https://mattyjacks.com" target="_blank" class="ad-button">
+                This is a free tool provided by MattyJacks.com, the cost-effective outsourcing and software consultancy.<br>
+                <strong>PLEASE VISIT AND HIRE MATT JACKSON</strong>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
